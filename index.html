@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESL Teacher Application Guide | Kang & Kriel Recruitment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // Neo-Brutalism palette with soft tones
+            'neo-black': '#1a1a2e',
+            'neo-yellow': '#ffd60a',
+            'neo-pink': '#ff6b9d',
+            'neo-blue': '#4cc9f0',
+            'neo-green': '#7ae582',
+            'neo-purple': '#b388ff',
+            'neo-orange': '#ff9f43',
+            'neo-red': '#ff6b6b',
+            // Soft backgrounds
+            'soft-white': '#f8f9fc',
+            'soft-gray': '#e8ecf4',
+            'soft-cream': '#fefcf3',
+          },
+          fontFamily: {
+            'display': ['Syne', 'sans-serif'],
+            'body': ['Space Grotesk', 'sans-serif'],
+          },
+          boxShadow: {
+            'neo': '6px 6px 0px 0px #1a1a2e',
+            'neo-sm': '4px 4px 0px 0px #1a1a2e',
+            'neo-lg': '8px 8px 0px 0px #1a1a2e',
+            'neo-yellow': '6px 6px 0px 0px #ffd60a',
+            'neo-pink': '6px 6px 0px 0px #ff6b9d',
+            'neo-blue': '6px 6px 0px 0px #4cc9f0',
+            'soft': '20px 20px 60px #d1d5db, -20px -20px 60px #ffffff',
+            'soft-sm': '10px 10px 30px #d1d5db, -10px -10px 30px #ffffff',
+            'soft-inset': 'inset 8px 8px 16px #d1d5db, inset -8px -8px 16px #ffffff',
+            'soft-pressed': 'inset 4px 4px 8px #d1d5db, inset -4px -4px 8px #ffffff',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { font-family: 'Space Grotesk', sans-serif; }
+    .font-display { font-family: 'Syne', sans-serif; }
+
+    /* Scroll Progress Bar - Neo style */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #ffd60a, #ff6b9d, #4cc9f0, #7ae582);
+      width: 0%;
+      z-index: 100;
+      border-bottom: 2px solid #1a1a2e;
+    }
+
+    /* Step Indicator - Neo Brutalism */
+    .step-indicator {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      background: #f8f9fc;
+      padding: 12px 8px;
+      border: 3px solid #1a1a2e;
+      border-radius: 24px;
+      box-shadow: 4px 4px 0px 0px #1a1a2e;
+    }
+    .step-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #e8ecf4;
+      margin: 10px 0;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      border: 2px solid #1a1a2e;
+    }
+    .step-dot.active {
+      background: #ffd60a;
+      transform: scale(1.4);
+    }
+    .step-dot:hover {
+      background: #ff6b9d;
+      transform: scale(1.2);
+    }
+
+    /* Scroll Animations */
+    .scroll-section {
+      opacity: 0;
+      transform: translateY(80px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger children */
+    .stagger-children > * {
+      opacity: 0;
+      transform: translateY(40px) rotate(-1deg);
+      transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .stagger-children.visible > *:nth-child(1) { transition-delay: 0.05s; }
+    .stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; }
+    .stagger-children.visible > *:nth-child(3) { transition-delay: 0.15s; }
+    .stagger-children.visible > *:nth-child(4) { transition-delay: 0.2s; }
+    .stagger-children.visible > *:nth-child(5) { transition-delay: 0.25s; }
+    .stagger-children.visible > *:nth-child(6) { transition-delay: 0.3s; }
+    .stagger-children.visible > * {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+
+    /* Hero Section */
+    .hero-bg {
+      background: linear-gradient(135deg, #ffd60a 0%, #ff6b9d 50%, #4cc9f0 100%);
+      position: relative;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(26,26,46,0.1) 0%, transparent 40%);
+    }
+    .hero-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20h20v20H20zM0 0h20v20H0z' fill='%231a1a2e' fill-opacity='0.03'/%3E%3C/svg%3E");
+    }
+
+    .floating {
+      animation: floating 4s ease-in-out infinite;
+    }
+    @keyframes floating {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+    }
+
+    .scroll-hint {
+      animation: bounce 2.5s infinite;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-15px); }
+      60% { transform: translateY(-8px); }
+    }
+
+    /* Neo-Brutalist Cards with Soft UI blend */
+    .neo-card {
+      background: #f8f9fc;
+      border: 3px solid #1a1a2e;
+      border-radius: 16px;
+      box-shadow: 6px 6px 0px 0px #1a1a2e;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .neo-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px 0px #1a1a2e;
+    }
+    .neo-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 4px 4px 0px 0px #1a1a2e;
+    }
+
+    /* Soft UI Cards */
+    .soft-card {
+      background: linear-gradient(145deg, #ffffff, #e8ecf4);
+      border-radius: 20px;
+      box-shadow: 20px 20px 60px #d1d5db, -20px -20px 60px #ffffff;
+    }
+
+    /* Visa Cards - Hybrid Neo + Soft */
+    .visa-card {
+      background: linear-gradient(145deg, #ffffff, #f0f2f8);
+      border: 3px solid transparent;
+      border-radius: 20px;
+      box-shadow: 12px 12px 24px #d1d5db, -12px -12px 24px #ffffff;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .visa-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 17px;
+      padding: 3px;
+      background: linear-gradient(135deg, transparent, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      transition: all 0.3s ease;
+    }
+    .visa-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 16px 16px 32px #c8ccd4, -16px -16px 32px #ffffff;
+      border-color: #1a1a2e;
+    }
+    .visa-card:hover::before {
+      background: linear-gradient(135deg, #ffd60a, #ff6b9d);
+    }
+    .visa-card.selected {
+      border-color: #1a1a2e;
+      background: linear-gradient(135deg, #fefcf3 0%, #fff9db 100%);
+      box-shadow: 6px 6px 0px 0px #1a1a2e;
+      transform: scale(1.02);
+    }
+    .visa-card.selected::before {
+      background: linear-gradient(135deg, #ffd60a, #ff6b9d);
+    }
+
+    /* Neo Buttons */
+    .neo-btn {
+      background: #ffd60a;
+      border: 3px solid #1a1a2e;
+      border-radius: 12px;
+      box-shadow: 4px 4px 0px 0px #1a1a2e;
+      font-weight: 700;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .neo-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px #1a1a2e;
+    }
+    .neo-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px 0px #1a1a2e;
+    }
+    .neo-btn-pink { background: #ff6b9d; color: white; }
+    .neo-btn-blue { background: #4cc9f0; }
+    .neo-btn-green { background: #7ae582; }
+
+    /* Soft Buttons */
+    .soft-btn {
+      background: linear-gradient(145deg, #ffffff, #e8ecf4);
+      border-radius: 16px;
+      box-shadow: 8px 8px 16px #d1d5db, -8px -8px 16px #ffffff;
+      transition: all 0.3s ease;
+    }
+    .soft-btn:hover {
+      box-shadow: 12px 12px 24px #d1d5db, -12px -12px 24px #ffffff;
+    }
+    .soft-btn:active {
+      box-shadow: inset 4px 4px 8px #d1d5db, inset -4px -4px 8px #ffffff;
+    }
+
+    /* Checklist Items */
+    .checklist-item {
+      background: linear-gradient(145deg, #ffffff, #f0f2f8);
+      border: 3px solid #e8ecf4;
+      border-radius: 20px;
+      box-shadow: 10px 10px 20px #d1d5db, -10px -10px 20px #ffffff;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .checklist-item:hover {
+      border-color: #1a1a2e;
+      box-shadow: 14px 14px 28px #c8ccd4, -14px -14px 28px #ffffff;
+    }
+    .checklist-item.completed {
+      background: linear-gradient(135deg, #f0fff4 0%, #dcffe4 100%);
+      border-color: #7ae582;
+      box-shadow: 6px 6px 0px 0px #7ae582;
+    }
+    .checklist-item.completed .item-icon {
+      animation: checkPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes checkPop {
+      0% { transform: scale(0) rotate(-180deg); }
+      50% { transform: scale(1.3) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Accordion */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-content.open {
+      max-height: 600px;
+    }
+
+    /* Progress Ring */
+    .progress-ring-circle {
+      transition: stroke-dasharray 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .progress-container {
+      background: linear-gradient(145deg, #ffffff, #e8ecf4);
+      border-radius: 50%;
+      padding: 12px;
+      box-shadow: 15px 15px 30px #d1d5db, -15px -15px 30px #ffffff;
+    }
+
+    /* Policy Card */
+    .policy-card {
+      background: linear-gradient(135deg, #fff9db 0%, #ffecd2 100%);
+      border: 3px solid #1a1a2e;
+      border-radius: 20px;
+      box-shadow: 8px 8px 0px 0px #ffd60a;
+    }
+
+    /* FAQ Items */
+    .faq-item {
+      background: linear-gradient(145deg, #ffffff, #f0f2f8);
+      border: 2px solid #e8ecf4;
+      border-radius: 16px;
+      box-shadow: 8px 8px 16px #d1d5db, -8px -8px 16px #ffffff;
+      transition: all 0.3s ease;
+    }
+    .faq-item:hover {
+      border-color: #4cc9f0;
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .faq-content.open {
+      max-height: 300px;
+    }
+
+    /* Number Badge - Neo Style */
+    .number-badge {
+      background: #ffd60a;
+      border: 3px solid #1a1a2e;
+      box-shadow: 4px 4px 0px 0px #1a1a2e;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .scroll-section.visible .number-badge {
+      animation: badgePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes badgePop {
+      0% { transform: scale(0) rotate(-180deg); }
+      60% { transform: scale(1.2) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Input Fields - Soft UI */
+    .soft-input {
+      background: linear-gradient(145deg, #e8ecf4, #ffffff);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      box-shadow: inset 6px 6px 12px #d1d5db, inset -6px -6px 12px #ffffff;
+      transition: all 0.3s ease;
+    }
+    .soft-input:focus {
+      outline: none;
+      border-color: #4cc9f0;
+      box-shadow: inset 4px 4px 8px #d1d5db, inset -4px -4px 8px #ffffff, 0 0 0 3px rgba(76, 201, 240, 0.2);
+    }
+
+    /* Tags */
+    .neo-tag {
+      background: #4cc9f0;
+      border: 2px solid #1a1a2e;
+      border-radius: 8px;
+      box-shadow: 2px 2px 0px 0px #1a1a2e;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .step-indicator { display: none; }
+      .neo-card { box-shadow: 4px 4px 0px 0px #1a1a2e; }
+      .visa-card { box-shadow: 8px 8px 16px #d1d5db, -8px -8px 16px #ffffff; }
+    }
+
+    /* Glassmorphism Language Toggle */
+    .glass-toggle {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid #1a1a2e;
+      box-shadow: 3px 3px 0px 0px #1a1a2e;
+    }
+
+    /* Decorative Elements */
+    .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid #1a1a2e;
+      opacity: 0.1;
+    }
+
+    /* Highlight text */
+    .highlight {
+      background: linear-gradient(180deg, transparent 60%, #ffd60a 60%);
+      padding: 0 4px;
+    }
+    .highlight-pink {
+      background: linear-gradient(180deg, transparent 60%, #ff6b9d 60%);
+    }
+    .highlight-blue {
+      background: linear-gradient(180deg, transparent 60%, #4cc9f0 60%);
+    }
+
+    /* Email Copy Styles */
+    .email-address {
+      font-family: 'Space Grotesk', 'SF Mono', 'Roboto Mono', Consolas, monospace;
+      letter-spacing: 0.05em;
+    }
+    .email-copy-container {
+      padding: 8px 16px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    .email-copy-container:hover {
+      background: rgba(255, 214, 10, 0.15);
+    }
+    .email-copy-container:active {
+      transform: scale(0.98);
+    }
+    .copy-feedback {
+      animation: fadeInOut 2s ease;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(5px); }
+      15% { opacity: 1; transform: translateY(0); }
+      85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-5px); }
+    }
+  </style>
+</head>
+<body class="bg-soft-white">
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Language Toggle -->
+  <div class="fixed top-6 right-6 z-50">
+    <button onclick="toggleLanguage()" class="glass-toggle px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-neo-yellow transition-all flex items-center gap-2">
+      <span id="lang-icon" class="text-lg">🇺🇸</span>
+      <span id="lang-text">EN</span>
+    </button>
+  </div>
+
+  <!-- Step Indicator -->
+  <nav class="step-indicator" id="step-indicator">
+    <div class="step-dot active" data-section="hero" onclick="scrollToSection('hero')"></div>
+    <div class="step-dot" data-section="section-visa" onclick="scrollToSection('section-visa')"></div>
+    <div class="step-dot" data-section="section-policy" onclick="scrollToSection('section-policy')"></div>
+    <div class="step-dot" data-section="section-checklist" onclick="scrollToSection('section-checklist')"></div>
+    <div class="step-dot" data-section="section-submit" onclick="scrollToSection('section-submit')"></div>
+    <div class="step-dot" data-section="section-faq" onclick="scrollToSection('section-faq')"></div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="hero-pattern absolute inset-0"></div>
+
+    <!-- Decorative shapes -->
+    <div class="deco-circle w-96 h-96 -top-20 -left-20 absolute"></div>
+    <div class="deco-circle w-64 h-64 bottom-20 right-10 absolute"></div>
+
+    <div class="relative z-10 text-center px-6 py-20 max-w-4xl mx-auto">
+      <div class="floating mb-8 inline-block">
+        <div class="neo-card px-8 py-6 inline-block bg-white">
+          <span class="text-7xl md:text-8xl">🇰🇷</span>
+        </div>
+      </div>
+
+      <h1 class="font-display text-5xl md:text-7xl font-extrabold text-neo-black mb-6 leading-tight tracking-tight">
+        <span data-en="Find Your Next" data-ko="한국에서 다음">Find Your Next</span><br>
+        <span class="highlight" data-en="Teaching Job" data-ko="교사직을">Teaching Job</span>
+        <span data-en=" in Korea" data-ko=" 찾으세요"> in Korea</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-neo-black/80 mb-4 font-medium" data-en="Complete your application in 10 minutes" data-ko="10분 안에 지원서를 완성하세요">
+        Complete your application in 10 minutes
+      </p>
+      <p class="text-lg text-neo-black/60 mb-12 font-medium" data-en="Kang & Kriel Recruitment • Seoul, South Korea" data-ko="강 & 크리엘 리크루트먼트 • 대한민국 서울">
+        Kang & Kriel Recruitment • Seoul, South Korea
+      </p>
+
+      <!-- Stats -->
+      <div class="flex flex-wrap justify-center gap-4 md:gap-6 mb-16">
+        <div class="neo-card px-6 py-4 bg-white">
+          <div class="text-3xl md:text-4xl font-display font-extrabold text-neo-black">5</div>
+          <div class="text-sm font-semibold text-neo-black/60 uppercase tracking-wide" data-en="Steps" data-ko="단계">Steps</div>
+        </div>
+        <div class="neo-card px-6 py-4 bg-neo-pink text-white">
+          <div class="text-3xl md:text-4xl font-display font-extrabold">10</div>
+          <div class="text-sm font-semibold uppercase tracking-wide opacity-90" data-en="Minutes" data-ko="분">Minutes</div>
+        </div>
+        <div class="neo-card px-6 py-4 bg-white">
+          <div class="text-3xl md:text-4xl font-display font-extrabold text-neo-black">1</div>
+          <div class="text-sm font-semibold text-neo-black/60 uppercase tracking-wide" data-en="Email" data-ko="이메일">Email</div>
+        </div>
+      </div>
+
+      <a href="#section-visa" class="neo-btn inline-block px-10 py-5 text-lg text-neo-black">
+        <span data-en="Start Your Journey" data-ko="여정 시작하기">Start Your Journey</span> →
+      </a>
+
+      <!-- Scroll Hint -->
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-hint">
+        <div class="text-neo-black/50 text-sm font-semibold mb-2 uppercase tracking-wider" data-en="Scroll" data-ko="스크롤">Scroll</div>
+        <div class="w-8 h-12 border-3 border-neo-black/30 rounded-full flex justify-center pt-2">
+          <div class="w-2 h-2 bg-neo-black/50 rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="relative">
+
+    <!-- Section 1: Visa Status -->
+    <section id="section-visa" class="scroll-section py-24 px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-14">
+          <div class="number-badge inline-flex items-center justify-center w-20 h-20 text-3xl font-display font-extrabold rounded-full mb-8">1</div>
+          <h2 class="font-display text-4xl md:text-5xl font-extrabold text-neo-black mb-4 tracking-tight" data-en="What's Your Visa Status?" data-ko="현재 비자 상태는?">
+            What's Your <span class="highlight-pink">Visa Status</span>?
+          </h2>
+          <p class="text-lg text-neo-black/60 font-medium" data-en="Select your situation for personalized guidance" data-ko="맞춤형 안내를 위해 상황을 선택하세요">
+            Select your situation for personalized guidance
+          </p>
+        </div>
+
+        <div class="stagger-children grid gap-4" id="visa-options">
+          <label class="visa-card block p-6 cursor-pointer">
+            <input type="radio" name="visa" value="e2_completion" class="sr-only">
+            <div class="flex items-center gap-5">
+              <span class="text-4xl">📋</span>
+              <div class="flex-1">
+                <div class="font-bold text-lg text-neo-black" data-en="E-2 Contract Completion" data-ko="E-2 계약 완료">E-2 Contract Completion</div>
+                <div class="text-neo-black/50 font-medium" data-en="Your contract is ending soon" data-ko="계약이 곧 종료됩니다">Your contract is ending soon</div>
+              </div>
+              <div class="w-7 h-7 border-3 border-neo-black/20 rounded-full flex items-center justify-center bg-soft-gray">
+                <div class="w-4 h-4 bg-neo-yellow rounded-full opacity-0 check-dot transition-opacity"></div>
+              </div>
+            </div>
+          </label>
+
+          <label class="visa-card block p-6 cursor-pointer">
+            <input type="radio" name="visa" value="lor" class="sr-only">
+            <div class="flex items-center gap-5">
+              <span class="text-4xl">📄</span>
+              <div class="flex-1">
+                <div class="font-bold text-lg text-neo-black" data-en="Letter of Release (LoR)" data-ko="고용주 동의서 (LoR)">Letter of Release (LoR)</div>
+                <div class="text-neo-black/50 font-medium" data-en="Released from current employer" data-ko="현 고용주로부터 방출됨">Released from current employer</div>
+              </div>
+              <div class="w-7 h-7 border-3 border-neo-black/20 rounded-full flex items-center justify-center bg-soft-gray">
+                <div class="w-4 h-4 bg-neo-yellow rounded-full opacity-0 check-dot transition-opacity"></div>
+              </div>
+            </div>
+          </label>
+
+          <label class="visa-card block p-6 cursor-pointer">
+            <input type="radio" name="visa" value="exit_return" class="sr-only">
+            <div class="flex items-center gap-5">
+              <span class="text-4xl">✈️</span>
+              <div class="flex-1">
+                <div class="font-bold text-lg text-neo-black" data-en="Exit & Return (within 90 days)" data-ko="출국 & 재입국 (90일 이내)">Exit & Return (within 90 days)</div>
+                <div class="text-neo-black/50 font-medium" data-en="Planning to leave and return" data-ko="떠났다가 돌아올 계획">Planning to leave and return</div>
+              </div>
+              <div class="w-7 h-7 border-3 border-neo-black/20 rounded-full flex items-center justify-center bg-soft-gray">
+                <div class="w-4 h-4 bg-neo-yellow rounded-full opacity-0 check-dot transition-opacity"></div>
+              </div>
+            </div>
+          </label>
+
+          <label class="visa-card block p-6 cursor-pointer">
+            <input type="radio" name="visa" value="new_e2" class="sr-only">
+            <div class="flex items-center gap-5">
+              <span class="text-4xl">🌏</span>
+              <div class="flex-1">
+                <div class="font-bold text-lg text-neo-black" data-en="New E-2 from Abroad" data-ko="해외에서 새 E-2">New E-2 from Abroad</div>
+                <div class="text-neo-black/50 font-medium" data-en="90+ days abroad after completion" data-ko="완료 후 해외에서 90일 이상">90+ days abroad after completion</div>
+              </div>
+              <div class="w-7 h-7 border-3 border-neo-black/20 rounded-full flex items-center justify-center bg-soft-gray">
+                <div class="w-4 h-4 bg-neo-yellow rounded-full opacity-0 check-dot transition-opacity"></div>
+              </div>
+            </div>
+          </label>
+
+          <label class="visa-card block p-6 cursor-pointer">
+            <input type="radio" name="visa" value="d10" class="sr-only">
+            <div class="flex items-center gap-5">
+              <span class="text-4xl">🔍</span>
+              <div class="flex-1">
+                <div class="font-bold text-lg text-neo-black" data-en="D-10 Job Seeking Visa" data-ko="D-10 구직 비자">D-10 Job Seeking Visa</div>
+                <div class="text-neo-black/50 font-medium" data-en="Currently on job seeking visa" data-ko="현재 구직 비자 소지">Currently on job seeking visa</div>
+              </div>
+              <div class="w-7 h-7 border-3 border-neo-black/20 rounded-full flex items-center justify-center bg-soft-gray">
+                <div class="w-4 h-4 bg-neo-yellow rounded-full opacity-0 check-dot transition-opacity"></div>
+              </div>
+            </div>
+          </label>
+
+          <label class="visa-card block p-6 cursor-pointer">
+            <input type="radio" name="visa" value="f_visa" class="sr-only">
+            <div class="flex items-center gap-5">
+              <span class="text-4xl">💍</span>
+              <div class="flex-1">
+                <div class="font-bold text-lg text-neo-black" data-en="F-Visa" data-ko="F 비자">F-Visa</div>
+                <div class="text-neo-black/50 font-medium" data-en="Spouse or long-term resident" data-ko="배우자 또는 장기 거주자">Spouse or long-term resident</div>
+              </div>
+              <div class="w-7 h-7 border-3 border-neo-black/20 rounded-full flex items-center justify-center bg-soft-gray">
+                <div class="w-4 h-4 bg-neo-yellow rounded-full opacity-0 check-dot transition-opacity"></div>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Policy Notice -->
+    <section id="section-policy" class="scroll-section py-24 px-6 bg-gradient-to-b from-soft-white to-soft-cream hidden-until-visa">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-14">
+          <div class="number-badge inline-flex items-center justify-center w-20 h-20 text-3xl font-display font-extrabold rounded-full mb-8 bg-neo-orange">!</div>
+          <h2 class="font-display text-4xl md:text-5xl font-extrabold text-neo-black mb-4 tracking-tight" data-en="Immigration Notice" data-ko="출입국 안내">
+            <span class="highlight">Immigration</span> Notice
+          </h2>
+          <p class="text-lg text-neo-black/60 font-medium" data-en="Confirmed by Immigration HQ (Nov 2024)" data-ko="출입국관리사무소 본부 확인 (2024.11)">
+            Confirmed by Immigration HQ (Nov 2024)
+          </p>
+        </div>
+
+        <div class="policy-card p-8 mb-8">
+          <div id="policy-content" class="text-neo-black space-y-4">
+            <p class="text-center text-neo-black/60 font-medium" data-en="Select your visa status above to see relevant information." data-ko="관련 정보를 보려면 위에서 비자 상태를 선택하세요.">
+              Select your visa status above to see relevant information.
+            </p>
+          </div>
+        </div>
+
+        <!-- D-Day Counter -->
+        <div class="soft-card p-8" id="dday-container">
+          <h3 class="text-xl font-bold mb-5 flex items-center gap-3 text-neo-black">
+            <span class="text-3xl">📅</span>
+            <span data-en="When does your contract end?" data-ko="계약이 언제 종료되나요?">When does your contract end?</span>
+          </h3>
+          <div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+            <input type="date" id="contract-end-date" class="soft-input px-5 py-4 text-lg font-medium w-full sm:w-auto" onchange="updateDday()">
+            <div id="dday-display" class="hidden">
+              <div class="neo-btn neo-btn-pink px-6 py-3 text-lg">
+                <span id="dday-count" class="font-display"></span> <span data-en="days left" data-ko="일 남음">days left</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-neo-black/50 mt-4 font-medium" data-en="Grace period: ~30 days after contract end" data-ko="유예기간: 계약 종료 후 약 30일">
+            Grace period: ~30 days after contract end
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Checklist -->
+    <section id="section-checklist" class="scroll-section py-24 px-6 hidden-until-visa">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-14">
+          <div class="number-badge inline-flex items-center justify-center w-20 h-20 text-3xl font-display font-extrabold rounded-full mb-8 bg-neo-blue">2</div>
+          <h2 class="font-display text-4xl md:text-5xl font-extrabold text-neo-black mb-4 tracking-tight" data-en="Prepare Your Documents" data-ko="서류 준비하기">
+            Prepare Your <span class="highlight-blue">Documents</span>
+          </h2>
+          <p class="text-lg text-neo-black/60 font-medium" data-en="Check off each item as you complete it" data-ko="완료할 때마다 체크하세요">
+            Check off each item as you complete it
+          </p>
+        </div>
+
+        <!-- Progress Ring -->
+        <div class="flex justify-center mb-12">
+          <div class="progress-container">
+            <div class="relative">
+              <svg class="w-36 h-36 transform -rotate-90" viewBox="0 0 36 36">
+                <path class="text-soft-gray" stroke="currentColor" stroke-width="3" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path id="progress-arc" class="progress-ring-circle text-neo-green" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span id="progress-text" class="text-3xl font-display font-extrabold text-neo-black">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger-children space-y-5" id="checklist-items">
+
+          <!-- Item A: Cover Letter -->
+          <div class="checklist-item overflow-hidden" data-item="coverLetter">
+            <div class="p-6 flex items-start gap-5 cursor-pointer" onclick="toggleAccordion('coverLetter')">
+              <button class="item-icon w-10 h-10 rounded-xl border-3 border-neo-black/20 flex items-center justify-center text-xl bg-soft-gray transition-all hover:border-neo-black" onclick="event.stopPropagation(); toggleComplete('coverLetter')">
+                <span class="check-mark hidden text-neo-green font-bold">✓</span>
+              </button>
+              <div class="flex-1">
+                <div class="font-bold text-xl text-neo-black" data-en="A. Cover Letter" data-ko="A. 자기소개서">A. Cover Letter</div>
+                <div class="text-neo-black/50 font-medium" data-en="Self-introduction & preferences" data-ko="자기소개 & 선호사항">Self-introduction & preferences</div>
+              </div>
+              <span class="accordion-arrow text-neo-black/30 transition-transform text-2xl font-bold">▼</span>
+            </div>
+            <div class="accordion-content bg-soft-cream/50 px-6 border-t-2 border-soft-gray">
+              <div class="py-6 space-y-4">
+                <p class="font-bold text-neo-black" data-en="Include in your cover letter:" data-ko="자기소개서에 포함할 내용:">Include in your cover letter:</p>
+                <div class="space-y-3">
+                  <div class="flex items-start gap-4 bg-white p-4 rounded-xl border-2 border-soft-gray">
+                    <span class="neo-tag">1</span>
+                    <span class="font-medium text-neo-black" data-en="Short self-intro & teaching experience summary" data-ko="간단한 자기소개 & 교육 경력 요약">Short self-intro & teaching experience summary</span>
+                  </div>
+                  <div class="flex items-start gap-4 bg-white p-4 rounded-xl border-2 border-soft-gray">
+                    <span class="neo-tag bg-neo-pink text-white">2</span>
+                    <div class="font-medium text-neo-black">
+                      <span data-en="Preferences:" data-ko="선호사항:">Preferences:</span>
+                      <ul class="mt-2 space-y-1 text-neo-black/70 text-sm">
+                        <li>📍 <span data-en="ALL locations you'd consider" data-ko="고려할 모든 지역">ALL locations you'd consider</span></li>
+                        <li>👶 <span data-en="Age group preference" data-ko="연령대 선호">Age group preference</span></li>
+                        <li>📆 <span data-en="Start date + contract end" data-ko="시작일 + 계약 종료일">Start date + contract end</span></li>
+                        <li>✈️ <span data-en="Exit plans?" data-ko="출국 계획?">Exit plans?</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-4 bg-white p-4 rounded-xl border-2 border-soft-gray">
+                    <span class="neo-tag bg-neo-green">3</span>
+                    <span class="font-medium text-neo-black" data-en="Visa status + Last salary (don't inflate!)" data-ko="비자 상태 + 최종 급여 (부풀리지 마세요!)">Visa status + Last salary (don't inflate!)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item B: Photos -->
+          <div class="checklist-item overflow-hidden" data-item="photos">
+            <div class="p-6 flex items-start gap-5 cursor-pointer" onclick="toggleAccordion('photos')">
+              <button class="item-icon w-10 h-10 rounded-xl border-3 border-neo-black/20 flex items-center justify-center text-xl bg-soft-gray transition-all hover:border-neo-black" onclick="event.stopPropagation(); toggleComplete('photos')">
+                <span class="check-mark hidden text-neo-green font-bold">✓</span>
+              </button>
+              <div class="flex-1">
+                <div class="font-bold text-xl text-neo-black" data-en="B. Professional Photos" data-ko="B. 프로필 사진">B. Professional Photos</div>
+                <div class="text-neo-black/50 font-medium" data-en="2 friendly, semi-professional photos" data-ko="친근하고 준전문적인 사진 2장">2 friendly, semi-professional photos</div>
+              </div>
+              <span class="accordion-arrow text-neo-black/30 transition-transform text-2xl font-bold">▼</span>
+            </div>
+            <div class="accordion-content bg-soft-cream/50 px-6 border-t-2 border-soft-gray">
+              <div class="py-6 grid grid-cols-2 gap-4">
+                <div class="bg-neo-green/20 p-5 rounded-xl border-2 border-neo-green">
+                  <div class="text-3xl mb-2">✅</div>
+                  <div class="font-bold text-neo-black mb-2" data-en="DO" data-ko="권장">DO</div>
+                  <ul class="text-sm text-neo-black/70 space-y-1">
+                    <li data-en="• Recent (6 months)" data-ko="• 최근 (6개월)">• Recent (6 months)</li>
+                    <li data-en="• Friendly smile" data-ko="• 친근한 미소">• Friendly smile</li>
+                    <li data-en="• Smart casual" data-ko="• 스마트 캐주얼">• Smart casual</li>
+                  </ul>
+                </div>
+                <div class="bg-neo-red/20 p-5 rounded-xl border-2 border-neo-red">
+                  <div class="text-3xl mb-2">❌</div>
+                  <div class="font-bold text-neo-black mb-2" data-en="DON'T" data-ko="금지">DON'T</div>
+                  <ul class="text-sm text-neo-black/70 space-y-1">
+                    <li data-en="• Passport style" data-ko="• 여권 스타일">• Passport style</li>
+                    <li data-en="• Sunglasses" data-ko="• 선글라스">• Sunglasses</li>
+                    <li data-en="• Group shots" data-ko="• 단체 사진">• Group shots</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item C: CV -->
+          <div class="checklist-item overflow-hidden" data-item="cv">
+            <div class="p-6 flex items-start gap-5 cursor-pointer" onclick="toggleAccordion('cv')">
+              <button class="item-icon w-10 h-10 rounded-xl border-3 border-neo-black/20 flex items-center justify-center text-xl bg-soft-gray transition-all hover:border-neo-black" onclick="event.stopPropagation(); toggleComplete('cv')">
+                <span class="check-mark hidden text-neo-green font-bold">✓</span>
+              </button>
+              <div class="flex-1">
+                <div class="font-bold text-xl text-neo-black" data-en="C. Updated CV" data-ko="C. 최신 이력서">C. Updated CV</div>
+                <div class="text-neo-black/50 font-medium" data-en="All Korea employment details" data-ko="모든 한국 근무 경력">All Korea employment details</div>
+              </div>
+              <span class="accordion-arrow text-neo-black/30 transition-transform text-2xl font-bold">▼</span>
+            </div>
+            <div class="accordion-content bg-soft-cream/50 px-6 border-t-2 border-soft-gray">
+              <div class="py-6 space-y-4">
+                <div class="bg-white p-5 rounded-xl border-2 border-soft-gray space-y-3">
+                  <div class="flex items-center gap-3"><span class="text-xl">🏫</span> <span class="font-medium text-neo-black" data-en="School names" data-ko="학교 이름">School names</span></div>
+                  <div class="flex items-center gap-3"><span class="text-xl">📅</span> <span class="font-medium text-neo-black" data-en="Employment dates" data-ko="근무 기간">Employment dates</span></div>
+                  <div class="flex items-center gap-3"><span class="text-xl">📍</span> <span class="font-medium text-neo-black" data-en="Locations" data-ko="위치">Locations</span></div>
+                  <div class="flex items-center gap-3"><span class="text-xl">📞</span> <span class="font-medium text-neo-black" data-en="Contact details" data-ko="연락처">Contact details</span></div>
+                </div>
+                <div class="neo-card p-4 bg-neo-blue/20 border-neo-blue">
+                  <p class="text-neo-black font-medium text-sm" data-en="💡 Most schools will request a reference check!" data-ko="💡 대부분의 학교가 레퍼런스 체크를 요청합니다!">💡 Most schools will request a reference check!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item D: Video -->
+          <div class="checklist-item overflow-hidden" data-item="video">
+            <div class="p-6 flex items-start gap-5 cursor-pointer" onclick="toggleAccordion('video')">
+              <button class="item-icon w-10 h-10 rounded-xl border-3 border-neo-black/20 flex items-center justify-center text-xl bg-soft-gray transition-all hover:border-neo-black" onclick="event.stopPropagation(); toggleComplete('video')">
+                <span class="check-mark hidden text-neo-green font-bold">✓</span>
+              </button>
+              <div class="flex-1">
+                <div class="font-bold text-xl text-neo-black" data-en="D. Intro Video" data-ko="D. 자기소개 영상">D. Intro Video</div>
+                <div class="text-neo-black/50 font-medium" data-en="15-20 seconds MAX" data-ko="최대 15-20초">15-20 seconds MAX</div>
+              </div>
+              <span class="accordion-arrow text-neo-black/30 transition-transform text-2xl font-bold">▼</span>
+            </div>
+            <div class="accordion-content bg-soft-cream/50 px-6 border-t-2 border-soft-gray">
+              <div class="py-6 space-y-4">
+                <div class="bg-white p-5 rounded-xl border-l-4 border-neo-purple">
+                  <p class="italic text-neo-black font-medium" data-en="\"Hi, I'm [Name] from [Country]. I have [X] years teaching and hold a [Degree]. I love teaching in Korea because...\"" data-ko="\"안녕하세요, [국가] 출신 [이름]입니다. [X]년 교육 경력이 있고 [학위]를 보유하고 있습니다. 한국에서 가르치는 것이 좋은 이유는...\"">
+                    "Hi, I'm [Name] from [Country]. I have [X] years teaching and hold a [Degree]. I love teaching in Korea because..."
+                  </p>
+                </div>
+                <div class="neo-card p-4 bg-neo-orange/20 border-neo-orange">
+                  <p class="text-neo-black font-medium text-sm" data-en="⚠️ Treat this like a formal interview!" data-ko="⚠️ 공식 면접처럼 대하세요!">⚠️ Treat this like a formal interview!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item E: References -->
+          <div class="checklist-item overflow-hidden" data-item="references">
+            <div class="p-6 flex items-start gap-5 cursor-pointer" onclick="toggleAccordion('references')">
+              <button class="item-icon w-10 h-10 rounded-xl border-3 border-neo-black/20 flex items-center justify-center text-xl bg-soft-gray transition-all hover:border-neo-black" onclick="event.stopPropagation(); toggleComplete('references')">
+                <span class="check-mark hidden text-neo-green font-bold">✓</span>
+              </button>
+              <div class="flex-1">
+                <div class="font-bold text-xl text-neo-black" data-en="E. References (Optional)" data-ko="E. 추천서 (선택)">E. References (Optional)</div>
+                <div class="text-neo-black/50 font-medium" data-en="From employers or co-teachers" data-ko="고용주 또는 담당 교사로부터">From employers or co-teachers</div>
+              </div>
+              <span class="accordion-arrow text-neo-black/30 transition-transform text-2xl font-bold">▼</span>
+            </div>
+            <div class="accordion-content bg-soft-cream/50 px-6 border-t-2 border-soft-gray">
+              <div class="py-6">
+                <div class="neo-card p-5 bg-neo-green/20 border-neo-green">
+                  <p class="text-neo-black font-medium" data-en="✅ Sharing everything upfront means less resistance from school directors!" data-ko="✅ 모든 것을 미리 공유하면 원장님들의 거부가 줄어듭니다!">✅ Sharing everything upfront means less resistance from school directors!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Submit -->
+    <section id="section-submit" class="scroll-section py-24 px-6 bg-gradient-to-b from-soft-white to-soft-cream hidden-until-visa">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-14">
+          <div class="number-badge inline-flex items-center justify-center w-20 h-20 text-3xl font-display font-extrabold rounded-full mb-8 bg-neo-green">3</div>
+          <h2 class="font-display text-4xl md:text-5xl font-extrabold text-neo-black mb-4 tracking-tight" data-en="Submit Application" data-ko="지원서 제출">
+            <span class="highlight-pink">Submit</span> Application
+          </h2>
+        </div>
+
+        <div class="neo-card p-10 bg-white text-center">
+          <div class="text-7xl mb-6">📧</div>
+          <p class="text-lg text-neo-black/60 mb-3 font-medium" data-en="Send all documents to:" data-ko="모든 서류를 보내세요:">Send all documents to:</p>
+          <div class="email-copy-container inline-flex items-center gap-3 cursor-pointer group" onclick="copyEmail(this)">
+            <span class="email-address text-3xl md:text-4xl font-bold text-neo-black group-hover:text-neo-pink transition-colors tracking-wide">
+              jobs@esl365.com
+            </span>
+            <span class="copy-icon text-2xl opacity-50 group-hover:opacity-100 transition-opacity" title="Click to copy">📋</span>
+            <span class="copy-feedback hidden text-neo-green font-bold text-lg">Copied!</span>
+          </div>
+          <a href="mailto:jobs@esl365.com" class="block mt-4 text-sm text-neo-black/50 hover:text-neo-pink transition-colors font-medium" data-en="or click here to open email app" data-ko="또는 여기를 클릭하여 이메일 앱 열기">
+            or click here to open email app
+          </a>
+
+          <div class="mt-10">
+            <button onclick="generateEmailTemplate()" class="neo-btn w-full py-5 text-lg">
+              <span data-en="GENERATE EMAIL TEMPLATE" data-ko="이메일 템플릿 생성">GENERATE EMAIL TEMPLATE</span> ✨
+            </button>
+          </div>
+
+          <div id="email-template" class="hidden mt-8 text-left">
+            <div class="soft-card p-6">
+              <div class="flex justify-between items-center mb-4">
+                <span class="font-bold text-neo-black" data-en="Email Template:" data-ko="이메일 템플릿:">Email Template:</span>
+                <button onclick="copyEmailTemplate()" class="neo-btn neo-btn-blue px-4 py-2 text-sm">
+                  <span data-en="COPY" data-ko="복사">COPY</span> 📋
+                </button>
+              </div>
+              <pre id="email-content" class="text-sm whitespace-pre-wrap bg-soft-white p-5 rounded-xl border-2 border-soft-gray max-h-72 overflow-y-auto font-body"></pre>
+            </div>
+            <a id="mailto-link" href="#" class="neo-btn neo-btn-green mt-5 block text-center py-5 text-lg">
+              <span data-en="OPEN EMAIL APP" data-ko="이메일 앱 열기">OPEN EMAIL APP</span> →
+            </a>
+          </div>
+
+          <div class="mt-8 p-5 bg-soft-gray rounded-xl">
+            <p class="text-sm text-neo-black/60 font-medium" data-en="💬 Confirm receipt via messenger. Tell us about prior interviews to avoid duplicates." data-ko="💬 수신 확인은 메신저로. 중복 방지를 위해 이전 면접을 알려주세요.">
+              💬 Confirm receipt via messenger. Tell us about prior interviews to avoid duplicates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: FAQ -->
+    <section id="section-faq" class="scroll-section py-24 px-6 hidden-until-visa">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-14">
+          <div class="text-6xl mb-4">❓</div>
+          <h2 class="font-display text-4xl md:text-5xl font-extrabold text-neo-black tracking-tight" data-en="FAQ" data-ko="FAQ">
+            <span class="highlight">FAQ</span>
+          </h2>
+        </div>
+
+        <div class="stagger-children space-y-4">
+          <div class="faq-item overflow-hidden">
+            <button class="w-full p-6 text-left font-bold text-lg flex justify-between items-center hover:bg-soft-cream/50 transition" onclick="toggleFaq(this)">
+              <span class="text-neo-black" data-en="Can I exit and return on my E-2?" data-ko="E-2로 출국 후 재입국 가능한가요?">Can I exit and return on my E-2?</span>
+              <span class="faq-arrow text-neo-black/30 text-xl transition-transform">▼</span>
+            </button>
+            <div class="faq-content px-6 text-neo-black/70">
+              <div class="pb-6 font-medium">
+                <p data-en="Yes! Immigration HQ confirmed E-2 holders can exit and return within grace period. Tell the officer at Incheon and DON'T hand in your ARC." data-ko="네! 출입국관리사무소에서 유예기간 내 출국/재입국 가능을 확인했습니다. 인천공항에서 알리고 ARC를 제출하지 마세요.">
+                  Yes! Immigration HQ confirmed E-2 holders can exit and return within grace period. Tell the officer at Incheon and DON'T hand in your ARC.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item overflow-hidden">
+            <button class="w-full p-6 text-left font-bold text-lg flex justify-between items-center hover:bg-soft-cream/50 transition" onclick="toggleFaq(this)">
+              <span class="text-neo-black" data-en="New documents within 90 days?" data-ko="90일 이내 새 서류 필요?">New documents within 90 days?</span>
+              <span class="faq-arrow text-neo-black/30 text-xl transition-transform">▼</span>
+            </button>
+            <div class="faq-content px-6 text-neo-black/70">
+              <div class="pb-6 font-medium">
+                <p data-en="No new apostilled docs needed if you return within 90 days! But you MUST report new employment BEFORE day 90." data-ko="90일 내 복귀 시 새 아포스티유 불필요! 단, 90일 전에 새 고용 신고 필수.">
+                  No new apostilled docs needed if you return within 90 days! But you MUST report new employment BEFORE day 90.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item overflow-hidden">
+            <button class="w-full p-6 text-left font-bold text-lg flex justify-between items-center hover:bg-soft-cream/50 transition" onclick="toggleFaq(this)">
+              <span class="text-neo-black" data-en="When to apply for D-10?" data-ko="D-10 신청 시기?">When to apply for D-10?</span>
+              <span class="faq-arrow text-neo-black/30 text-xl transition-transform">▼</span>
+            </button>
+            <div class="faq-content px-6 text-neo-black/70">
+              <div class="pb-6 font-medium">
+                <p data-en="Only near ARC expiry. Process takes ~3 weeks. Can't exit during application - it will be cancelled!" data-ko="ARC 만료 직전에만 가능. 약 3주 소요. 신청 중 출국 시 취소됩니다!">
+                  Only near ARC expiry. Process takes ~3 weeks. Can't exit during application - it will be cancelled!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item overflow-hidden">
+            <button class="w-full p-6 text-left font-bold text-lg flex justify-between items-center hover:bg-soft-cream/50 transition" onclick="toggleFaq(this)">
+              <span class="text-neo-black" data-en="D-10 responsibilities?" data-ko="D-10 의무사항?">D-10 responsibilities?</span>
+              <span class="faq-arrow text-neo-black/30 text-xl transition-transform">▼</span>
+            </button>
+            <div class="faq-content px-6 text-neo-black/70">
+              <div class="pb-6 font-medium">
+                <p data-en="Accommodation proof required + 100% NHI. Working on D-10 is ILLEGAL. Convert to E-2 before starting work." data-ko="숙소 증명 필요 + 건강보험 100%. D-10 근무는 불법. 근무 전 E-2 변경 필수.">
+                  Accommodation proof required + 100% NHI. Working on D-10 is ILLEGAL. Convert to E-2 before starting work.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 bg-neo-black text-white">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="neo-card inline-block px-8 py-6 mb-8 bg-neo-yellow text-neo-black">
+          <span class="text-5xl">🇰🇷</span>
+        </div>
+        <h3 class="font-display text-3xl font-extrabold mb-2">Annalise Kriel</h3>
+        <p class="text-white/60 font-medium mb-1">Kang & Kriel Recruitment</p>
+        <p class="text-white/40 font-medium">Seoul, South Korea</p>
+        <div class="mt-10 pt-10 border-t border-white/10">
+          <div class="email-copy-container inline-flex items-center gap-3 cursor-pointer group" onclick="copyEmail(this)">
+            <span class="email-address text-2xl font-bold text-neo-yellow group-hover:text-neo-pink transition-colors tracking-wide">
+              jobs@esl365.com
+            </span>
+            <span class="copy-icon text-xl opacity-50 group-hover:opacity-100 transition-opacity" title="Click to copy">📋</span>
+            <span class="copy-feedback hidden text-neo-green font-bold text-sm">Copied!</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
