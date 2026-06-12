@@ -45,7 +45,7 @@ const visaPolicies = {
         <ul class="space-y-3">
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
-            <span>You can exit and return to Korea <strong>within your grace period</strong> (typically 30 days after contract end).</span>
+            <span>You can exit and return to Korea <strong>within your grace period</strong> (typically 30 days after contract end), but <strong>before your ARC expires</strong>.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
@@ -72,7 +72,7 @@ const visaPolicies = {
         <ul class="space-y-3">
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
-            <span><strong>유예기간 내</strong> (보통 계약 종료 후 30일) 한국을 출국했다가 돌아올 수 있습니다.</span>
+            <span><strong>유예기간 내</strong> (보통 계약 종료 후 30일)이면서 <strong>ARC 만료일 전</strong>에 한국을 출국했다가 돌아올 수 있습니다.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
@@ -189,7 +189,7 @@ const visaPolicies = {
         <ul class="space-y-3">
           <li class="flex items-start gap-3">
             <span class="text-amber-600 text-xl">!</span>
-            <span>You will need <strong>fresh apostilled documents</strong> for your new E-2 visa application.</span>
+            <span>The 90-day period starts from the date you exit Korea on your E-2 visa. If you stay outside Korea for more than 90 days, you will need a <strong>new police clearance certificate</strong> for your new E-2 visa application.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
@@ -208,7 +208,7 @@ const visaPolicies = {
         <ul class="space-y-3">
           <li class="flex items-start gap-3">
             <span class="text-amber-600 text-xl">!</span>
-            <span>새 E-2 비자 신청을 위해 <strong>새로운 아포스티유 서류</strong>가 필요합니다.</span>
+            <span>90일 기간은 E-2 비자로 한국을 출국한 날부터 시작됩니다. 해외 체류가 90일을 초과하면 새 E-2 비자 신청을 위해 <strong>새로운 범죄경력증명서</strong>가 필요합니다.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
@@ -273,11 +273,11 @@ const visaPolicies = {
   f_visa: {
     en: `
       <div class="space-y-4">
-        <h3 class="font-bold text-lg text-amber-900">F-Visa (Spouse/Long-term Resident)</h3>
+        <h3 class="font-bold text-lg text-amber-900">F-2 / F-4 / F-5 Visas (Long-term Residents)</h3>
         <ul class="space-y-3">
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
-            <span>F-visa holders generally have <strong>more flexibility</strong> in employment.</span>
+            <span>F-2, F-4, and F-5 visa holders generally have <strong>more flexibility</strong> in employment.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
@@ -285,22 +285,22 @@ const visaPolicies = {
           </li>
           <li class="flex items-start gap-3">
             <span class="text-amber-600 text-xl">!</span>
-            <span>Make sure your F-visa status is current and valid.</span>
+            <span>Make sure your F-2, F-4, or F-5 visa status is current and valid.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="text-amber-600 text-xl">!</span>
-            <span>Some F-visas may require additional work permits - check with Immigration.</span>
+            <span>Some F-2, F-4, or F-5 visas may require additional work permits - check with Immigration.</span>
           </li>
         </ul>
       </div>
     `,
     ko: `
       <div class="space-y-4">
-        <h3 class="font-bold text-lg text-amber-900">F 비자 (배우자/장기 거주자)</h3>
+        <h3 class="font-bold text-lg text-amber-900">F-2 / F-4 / F-5 비자 (장기 체류자)</h3>
         <ul class="space-y-3">
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
-            <span>F 비자 소지자는 일반적으로 취업에 <strong>더 많은 유연성</strong>이 있습니다.</span>
+            <span>F-2, F-4, F-5 비자 소지자는 일반적으로 취업에 <strong>더 많은 유연성</strong>이 있습니다.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="text-green-600 text-xl">✓</span>
@@ -308,11 +308,11 @@ const visaPolicies = {
           </li>
           <li class="flex items-start gap-3">
             <span class="text-amber-600 text-xl">!</span>
-            <span>F 비자 상태가 최신이고 유효한지 확인하세요.</span>
+            <span>F-2, F-4 또는 F-5 비자 상태가 최신이고 유효한지 확인하세요.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="text-amber-600 text-xl">!</span>
-            <span>일부 F 비자는 추가 취업 허가가 필요할 수 있습니다 - 출입국관리사무소에 확인하세요.</span>
+            <span>일부 F-2, F-4 또는 F-5 비자는 추가 취업 허가가 필요할 수 있습니다 - 출입국관리사무소에 확인하세요.</span>
           </li>
         </ul>
       </div>
@@ -621,12 +621,12 @@ function toggleFaq(button) {
 // ===== Email Template =====
 function generateEmailTemplate() {
   const visaLabels = {
-    e2_completion: 'E-2 Contract Completion',
+    e2_completion: 'E-2 Contract Completion (No Exit)',
     lor: 'Letter of Release (LoR)',
     exit_return: 'Exit & Return (within 90 days)',
-    new_e2: 'New E-2 from Abroad',
+    new_e2: 'New E-2 from Abroad (Previously Worked on an E-2)',
     d10: 'D-10 Job Seeking Visa',
-    f_visa: 'F-Visa'
+    f_visa: 'F-2 / F-4 / F-5 Visa'
   };
 
   const visaStatus = visaLabels[state.visaStatus] || '[Your visa status]';
